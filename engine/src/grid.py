@@ -47,7 +47,6 @@ class PlacedEntry:
 
 class GridPreview(NamedTuple):
     """What the grid would look like after a legal PlacedEntry."""
-
     crossings: int
     height: int
     width: int
