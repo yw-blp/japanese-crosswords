@@ -41,8 +41,12 @@ def _is_valid_date(value: object) -> bool:
 
 
 def _key_problems(label: str, obj: dict, expected_keys: tuple[str, ...]) -> list[str]:
-    problems = [f"{label}: missing field {key!r}" for key in expected_keys if key not in obj]
-    problems += [f"{label}: unexpected field {key!r}" for key in obj if key not in expected_keys]
+    problems = [
+        f"{label}: missing field {key!r}" for key in expected_keys if key not in obj
+    ]
+    problems += [
+        f"{label}: unexpected field {key!r}" for key in obj if key not in expected_keys
+    ]
     return problems
 
 
@@ -66,7 +70,7 @@ def _word_problems(i: int, word: object) -> list[str]:
     label = f"words[{i}]"
     if not isinstance(word, dict):
         return [f"{label}: must be an object"]
-    
+
     if key_problems := _key_problems(label, word, WORD_KEYS):
         return key_problems
 
@@ -87,13 +91,13 @@ def _word_problems(i: int, word: object) -> list[str]:
         problems.append(f"{label}: answer {answer!r} is invalid ({reason})")
     elif _is_int(answer_length) and answer_length != len(answer):
         problems.append(f"{label}: length does not match answer")
-    
+
     clue = word["clue"]
     if not (isinstance(clue, str) and clue.strip()):
         problems.append(f"{label}: clue must be a non-empty string")
     elif not unicodedata.is_normalized("NFC", clue):
         problems.append(f"{label}: clue is not NFC-normalized")
-        
+
     return problems
 
 
@@ -110,6 +114,7 @@ def _runs(cells: set[Cell], direction: str) -> set[tuple[int, int, int]]:
         if length >= 2:
             runs.add((r, c, length))
     return runs
+
 
 def _unreachable_ids(neighbours: dict[int, set[int]], starting_id: int) -> list[int]:
     """Ids of words that can't be reached from `starting_id` via shared cells."""
