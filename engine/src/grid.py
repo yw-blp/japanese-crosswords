@@ -58,21 +58,21 @@ class Grid:
         self.max_height = max_height
         self.max_width = max_width
         self._cells: dict[Cell, str] = {}
-        # cell -> index of the placed entry that covers it in that direction
+        # direction (ACROSS, DOWN) -> Cell (row, col) -> index of word in _placed_entries
         self._occupied_by: dict[str, dict[Cell, int]] = {ACROSS: {}, DOWN: {}}
-        # occupied_by -> outer key: direction, inner key: cell, value: index in placed_entries
         self._placed_entries: list[PlacedEntry] = []
         self._answers: set[str] = set()
         # (min_row, min_col, max_row, max_col); None while empty
         self._bounds: tuple[int, int, int, int] | None = None
         self._bounds_history: list[tuple[int, int, int, int] | None] = []
 
-    def __len__(self) -> int:
-        return len(self._placed_entries)
-
     @property
     def placed_entries(self) -> list[PlacedEntry]:
         return list(self._placed_entries)
+
+    @property
+    def placed_entry_count(self) -> int:
+        return len(self._placed_entries)
 
     @property
     def size(self) -> tuple[int, int]:

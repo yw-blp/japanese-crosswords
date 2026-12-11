@@ -35,7 +35,7 @@ def load_vocab(path: Path | str) -> list[Entry]:
         answer, clue, level = item["answer"], item["clue"], item["level"]
         if not all(isinstance(v, str) for v in (answer, clue, level)):
             raise ValueError(f"{where}: values must be strings")
-        if (reason := invalid_reason(answer)) is not None:
+        if reason := invalid_reason(answer):
             raise ValueError(f"{where}: bad answer {answer!r} ({reason})")
         if not clue.strip():
             raise ValueError(f"{where}: empty clue")
