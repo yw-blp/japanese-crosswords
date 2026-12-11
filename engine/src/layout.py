@@ -35,20 +35,19 @@ def _is_valid_date(value: object) -> bool:
     if not isinstance(value, str):
         return False
     try:
-        isValidDateFormat = datetime.date.fromisoformat(value).isoformat() == value
+        return datetime.date.fromisoformat(value).isoformat() == value
     except ValueError:
         return False
-    return isValidDateFormat
 
 
-def _key_problems(label: str, obj: dict, expectedKey: tuple[str, ...]) -> list[str]:
-    problems = [f"{label}: missing field {key!r}" for key in expectedKey if key not in obj]
-    problems + [f"{label}: unexpected field {key!r}" for key in obj if key not in expectedKey]
+def _key_problems(label: str, obj: dict, expected_keys: tuple[str, ...]) -> list[str]:
+    problems = [f"{label}: missing field {key!r}" for key in expected_keys if key not in obj]
+    problems += [f"{label}: unexpected field {key!r}" for key in obj if key not in expected_keys]
     return problems
 
 
 def _header_problems(layout: dict) -> list[str]:
-    """Assumes all top-level fields exist (checked by _key_problems in valiadate_layout)"""
+    """Assumes all top-level fields exist (checked by _key_problems in validate_layout)"""
     problems = []
     layout_version = layout["version"]
     if not (_is_int(layout_version) and layout_version == SCHEMA_VERSION):
