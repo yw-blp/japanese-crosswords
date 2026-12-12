@@ -15,13 +15,16 @@ whenever the shape of the JSON changes.
 - Two words are *linked* if they share a cell
 - `answer` contains only hiragana, including small kana (`ぁぃぅぇぉっゃゅょゎ`):
   U+3041 to U+3096. The long vowel mark `ー` (U+30FC) is not allowed.
+- An `answer` never starts with a small kana (`ぁぃぅぇぉゃゅょゎゕゖっ`) and
+  never ends with `っ`. (`ゕゖ` are inside U+3041 to U+3096 but are not in the
+  small-kana list above.)
 
 ## Top-level object
 | Field     | Type    | Description                                  |
 |-----------|---------|----------------------------------------------|
 | version   | integer | Schema version                               |
 | date      | string  | ISO date (YYYY-MM-DD) the puzzle is for      |
-| seed      | integer | Seed used to generate it                     |
+| seed      | integer | Seed used to generate it given vocab.json    |
 | width     | integer | Bounding box width in cells                  |
 | height    | integer | Bounding box height in cells                 |
 | words     | array   | Placed words (see below), sorted by id       |
@@ -34,7 +37,7 @@ whenever the shape of the JSON changes.
 | row, col  | integer | Position of the first cell                       |
 | length    | integer | Number of cells (= characters in `answer`)       |
 | answer    | string  | The hiragana word                                |
-| clue      | string  | English meaning                                  |
+| clue      | string  | Short English phrases; separated by commas       |
 
 ## Identifiers
 Each word has an `id`. Ids are positive integers, unique within the puzzle, 
@@ -53,6 +56,7 @@ from them or display them.
 - Every word lies within the bounding box
 - The first and last rows and columns each contain at least one filled cell
 - Every character in every `answer` is in the allowed set (see Conventions)
+- No `answer` starts with a small kana or ends with `っ` (see Conventions)
 
 ## Example
 

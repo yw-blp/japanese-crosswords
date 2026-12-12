@@ -1,0 +1,32 @@
+{
+  "clues": {
+    "いちにち": "one day",
+    "はんぶん": "half",
+    "ふち": "edge, rim",
+    "ほう": "side, direction (used for comparison)",
+    "より": "than, from (used for comparison)",
+    "なく": "to cry (of an animal), to chirp, to croak",
+    "どうか": "please, somehow",
+    "そっと": "quietly, softly",
+    "たった": "only, just",
+    "りく": "land",
+    "まんいち": "by some chance, if by any chance",
+    "ふれる": "to touch, to be touched, to touch on a subject, to feel",
+    "ぎかい": "Diet, congress, parliament",
+    "ぎいん": "member of the Diet, congress, parliament",
+    "おめにかかる": "to meet (humble)",
+    "きゅうに": "suddenly",
+    "それと": "and, also",
+    "だが": "but, however",
+    "できれば": "if possible",
+    "つり": "fishing",
+    "ぜい": "tax",
+    "いだく": "to embrace, to hug, to harbour, to entertain",
+    "さける": "to avoid (physical contact), to ward off, to avert",
+    "こんにちは": "hello, good day (daytime greeting)",
+    "びょうどう": "equality, impartiality, evenness",
+    "よろこび": "joy, delight, rapture, pleasure, gratification, rejoicing, congratulations, felicitations",
+    "のぞみ": "wish, desire, hope"
+  },
+  "exclude": []
+}
