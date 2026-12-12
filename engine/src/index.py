@@ -22,9 +22,14 @@ def load_vocab(path: Path | str) -> list[Entry]:
     text = path.read_text(encoding="utf-8")
     if not text.strip():
         raise ValueError(f"{path} is empty; run `python -m scripts.clean_vocab`")
-    data = json.loads(text)
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as error:
+        raise ValueError(f"{path}: invalid JSON ({error})") from error
     if not isinstance(data, list):
         raise ValueError(f"{path}: expected a JSON array")
+    if not data:
+        raise ValueError(f"{path}: no entries")
 
     entries: list[Entry] = []
     seen: set[str] = set()
