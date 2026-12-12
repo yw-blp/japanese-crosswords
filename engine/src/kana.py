@@ -9,6 +9,8 @@ import unicodedata
 # docs/layout-schema.md: hiragana U+3041..U+3096, including small kana.
 HIRAGANA_FIRST = 0x3041
 HIRAGANA_LAST = 0x3096
+SMALL_KANA = frozenset("ぁぃぅぇぉゃゅょゎゕゖっ")
+SMALL_TSU = "っ"  # catches interjections like あっ
 LONG_VOWEL_MARK = "ー"  # U+30FC, explicitly not allowed
 MIN_LENGTH = 2
 
@@ -43,6 +45,10 @@ def invalid_reason(word: str) -> str | None:
         return "non_hiragana"
     if len(word) < MIN_LENGTH:
         return "too_short"
+    if word[0] in SMALL_KANA:
+        return "starts_with_small_kana"
+    if word[-1] == SMALL_TSU:
+        return "ends_with_small_tsu"
     return None
 
 
